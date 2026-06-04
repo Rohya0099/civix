@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://civixengineering.in/sitemap.xml
+Sitemap: https://civix-silk.vercel.app/sitemap.xml

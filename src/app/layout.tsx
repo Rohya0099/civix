@@ -5,11 +5,11 @@ import '@/styles/globals.css'
 import { LenisProvider } from '@/components/layout/LenisProvider'
 import { GSAPProvider }  from '@/components/layout/GSAPProvider'
 
+const SITE_URL = 'https://civix-silk.vercel.app'
+
 // ── Metadata — CIVIX Engineering ─────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://civixengineering.in'
-  ),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default:  'CIVIX Engineering — Civil Engineering & Construction Company India',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type:        'website',
     locale:      'en_IN',
-    url:         'https://civixengineering.in',
+    url:         SITE_URL,
     siteName:    'CIVIX Engineering',
     title:       'CIVIX Engineering — Building India\'s Future Since 1998',
     description: '523+ projects. ₹4,200 Cr+ delivered. 17 cities. ISO 9001:2015. LEED AP. India\'s trusted civil engineering and construction firm.',
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
 
   // ── Alternate ──────────────────────────────────────────
   alternates: {
-    canonical: 'https://civixengineering.in',
+    canonical: SITE_URL,
   },
 
   // ── App / PWA ──────────────────────────────────────────
@@ -113,8 +113,8 @@ const structuredData = {
   '@type':       'ConstructionContractor',
   name:          'CIVIX Engineering & Construction Pvt. Ltd.',
   alternateName: 'CIVIX Engineering',
-  url:           'https://civixengineering.in',
-  logo:          'https://civixengineering.in/icon.svg',
+  url:           SITE_URL,
+  logo:          `${SITE_URL}/icon.svg`,
   foundingDate:  '1998',
   description:   'India\'s trusted civil engineering and construction firm since 1998. 523+ projects across residential, commercial, infrastructure and industrial sectors.',
   areaServed: [

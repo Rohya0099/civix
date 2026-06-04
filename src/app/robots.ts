@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
-  const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://civixengineering.in'
+  const BASE = 'https://civix-silk.vercel.app'
   return {
     rules: [
       {
