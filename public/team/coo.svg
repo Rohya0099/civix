@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#1a1a2a"/>
+  <!-- Person silhouette -->
+  <ellipse cx="400" cy="500" rx="60" ry="60" fill="rgba(200,169,110,0.15)" stroke="#C8A96E" stroke-width="1" opacity="0.6"/>
+  <rect x="150" y="500" width="100" height="120" rx="20" fill="rgba(200,169,110,0.1)" stroke="#C8A96E" stroke-width="1" opacity="0.4"/>
+  <text x="400" y="500" font-family="'Courier New', monospace" font-size="14" fill="#C8A96E" opacity="0.8" text-anchor="middle" letter-spacing="2">Meera Krishnan</text>
+  <text x="400" y="500" font-family="'Courier New', monospace" font-size="10" fill="#C8A96E" opacity="0.4" text-anchor="middle" letter-spacing="3">Chief Operating Officer</text>
+  <text x="400" y="500" font-family="'Courier New', monospace" font-size="9" fill="#C8A96E" opacity="0.25" text-anchor="middle" letter-spacing="2">REPLACE WITH REAL HEADSHOT</text>
+  <!-- Corner marks -->
+  <g stroke="#C8A96E" stroke-width="1" opacity="0.3" fill="none">
+    <path d="M 20 20 L 20 45 M 20 20 L 45 20"/>
+    <path d="M 380 20 L 380 45 M 380 20 L 355 20"/>
+    <path d="M 20 480 L 20 455 M 20 480 L 45 480"/>
+    <path d="M 380 480 L 380 455 M 380 480 L 355 480"/>
+  </g>
+</svg>

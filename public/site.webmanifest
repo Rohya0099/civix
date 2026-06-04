@@ -1,0 +1,12 @@
+{
+  "name": "CIVIX Engineering",
+  "short_name": "CIVIX",
+  "description": "Civil Engineering & Construction — India Since 1998",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#C8A96E",
+  "icons": [
+    { "src": "/icon.svg",     "sizes": "any",     "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

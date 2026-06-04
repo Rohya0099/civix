@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- CIVIX Engineering — Brand Icon -->
+  <!-- Architectural C-section with building floor plates -->
+  <!-- Design: Structural C-channel section with 3 floor plate lines -->
+  <!-- Colors: Black #000000 | Gold #C8A96E | White #FFFFFF -->
+
+  <!-- Background -->
+  <rect width="100" height="100" fill="#000000" rx="14"/>
+
+  <!-- Structural C frame (gold) — represents C from CIVIX -->
+  <!-- Vertical spine -->
+  <rect x="22" y="16" width="8" height="68" fill="#C8A96E" rx="1"/>
+  <!-- Top horizontal arm -->
+  <rect x="22" y="16" width="44" height="8" fill="#C8A96E" rx="1"/>
+  <!-- Bottom horizontal arm -->
+  <rect x="22" y="76" width="44" height="8" fill="#C8A96E" rx="1"/>
+
+  <!-- Floor plate lines (white) — building storeys inside the C -->
+  <rect x="34" y="35" width="42" height="3" fill="#FFFFFF" opacity="0.75" rx="0.5"/>
+  <rect x="34" y="48" width="42" height="3" fill="#FFFFFF" opacity="0.75" rx="0.5"/>
+  <rect x="34" y="61" width="42" height="3" fill="#FFFFFF" opacity="0.75" rx="0.5"/>
+
+  <!-- Gold accent — the dot of the I in CIVIX -->
+  <rect x="72" y="16" width="8" height="8" fill="#E8C97E" rx="1" opacity="0.9"/>
+</svg>

@@ -1,0 +1,340 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   CIVIX — Global Styles
+   Fonts: loaded via next/font in layout.tsx (no @import here).
+   CSS vars --font-bebas / --font-inter injected by next/font at runtime.
+───────────────────────────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ────────────────────────────────────────────────── */
+:root {
+  --gold:       #c8a96e;
+  --gold-bright:#e8c97e;
+  --gold-dim:   #6b5a38;
+  --steel:      #8a9bb0;
+  --white-40:   rgba(255, 255, 255, 0.4);
+  --white-20:   rgba(255, 255, 255, 0.2);
+  --white-10:   rgba(255, 255, 255, 0.06);
+  --gold-10:    rgba(200, 169, 110, 0.1);
+  --gold-20:    rgba(200, 169, 110, 0.2);
+  --font-display: 'Arial Narrow', 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Courier New', 'Courier', monospace;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: #000;
+    color: #fff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar        { width: 3px; }
+  ::-webkit-scrollbar-track  { background: #000; }
+  ::-webkit-scrollbar-thumb  { background: var(--gold-dim); border-radius: 2px; }
+
+  /* Selection */
+  ::selection { background: rgba(200, 169, 110, 0.2); color: #fff; }
+
+  /* Focus — visible for keyboard, hidden for pointer */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+}
+
+/* ── Components ───────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Cursors ── */
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+  .cursor-ring--expanded {
+    width: 70px; height: 70px;
+    background: rgba(200, 169, 110, 0.08);
+  }
+  .cursor-ring--hidden { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+
+  .cursor-dot {
+    position: fixed;
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+
+  /* ── Noise overlay ── */
+  .noise-overlay {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 99; opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ── Chapter label ── */
+  .chapter-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .chapter-label::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── Glass panel ── */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .gold-top-border { border-top: 1px solid rgba(200, 169, 110, 0.3); }
+
+  /* ── HUD monospace text ── */
+  .hud-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(200, 169, 110, 0.4);
+    text-transform: uppercase;
+    line-height: 1.9;
+  }
+
+  /* ── Word reveal ── */
+  .word-line  { display: block; overflow: hidden; }
+  .word-inner { display: inline-block; transform: translateY(110%); }
+
+  /* ── Scene sections ── */
+  .scene-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .scene-section--tall   { min-height: 300vh; }
+  .scene-section--medium { min-height: 200vh; }
+  .scene-section--interactive { pointer-events: all; }
+
+  /* ── Text helpers ── */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-outline      { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25); color: transparent; }
+  .text-outline-gold { -webkit-text-stroke: 1px rgba(200, 169, 110, 0.4);  color: transparent; }
+
+  /* ── Buttons ── */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 18px 48px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold-bright);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-gold:hover::before  { transform: translateX(0); }
+  .btn-gold:hover          { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(200, 169, 110, 0.3); }
+  .btn-gold span           { position: relative; z-index: 1; }
+  .btn-gold:focus-visible  { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 18px 48px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .btn-ghost:hover         { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+  .btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  /* ── Clamp font utilities ── */
+  .text-clamp-hero   { font-size: clamp(64px, 11vw, 172px); line-height: 0.88; }
+  .text-clamp-xl     { font-size: clamp(56px,  9vw, 134px); line-height: 0.88; }
+  .text-clamp-lg     { font-size: clamp(42px,  7vw,  96px); line-height: 0.92; }
+  .text-clamp-md     { font-size: clamp(36px,  5vw,  76px); line-height: 0.95; }
+  .text-clamp-reveal { font-size: clamp(72px, 13vw, 190px); line-height: 0.85; }
+
+  /* ── GPU hint ── */
+  .gpu { will-change: transform; transform: translateZ(0); }
+}
+
+/* ── Keyframes (all inline-style references resolved here) ────────────────── */
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(1);   opacity: 1;   }
+  50%       { transform: scaleY(0.4); opacity: 0.3; }
+}
+@keyframes wordReveal       { to { transform: translateY(0); } }
+@keyframes barPulse         { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.7; } }
+@keyframes blueprintScan {
+  0%   { top: 0;    opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes fadeIn           { to { opacity: 1; } }
+@keyframes loaderReveal {
+  from { opacity: 0; transform: translateY(30px); letter-spacing: 0.8em; }
+  to   { opacity: 1; transform: translateY(0);    letter-spacing: 0.3em; }
+}
+@keyframes loadProgress     { to { width: 100%; } }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1);   }
+  50%       { opacity: 0.5; transform: scale(1.5); }
+}
+@keyframes radialFill80  { to { stroke-dashoffset: 44;  } }
+@keyframes radialFill95  { to { stroke-dashoffset: 11;  } }
+@keyframes radialFill100 { to { stroke-dashoffset: 0;   } }
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count: 1     !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Still allow opacity for loading screen */
+  #loader { transition: opacity 0.3s ease, visibility 0.3s ease !important; }
+}
+
+/* ── Mobile ────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-ring, .cursor-dot { display: none; }
+
+  /* Larger tap targets */
+  button, a { min-height: 44px; }
+
+  /* Tighter section padding on mobile */
+  .scene-section {
+    min-height: 100svh;
+    padding-left: clamp(22px, 7vw, 48px);
+    padding-right: clamp(22px, 7vw, 48px);
+  }
+
+  /* Reduce glass blur cost on mobile */
+  .glass-panel {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Smaller btn padding on mobile */
+  .btn-gold, .btn-ghost {
+    justify-content: center;
+    width: min(100%, 360px);
+    padding: 15px 24px;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-label {
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+  }
+
+  .hud-text {
+    letter-spacing: 1.6px;
+    line-height: 1.75;
+  }
+
+  footer nav {
+    row-gap: 12px;
+  }
+
+  /* Remove hover transforms on touch devices */
+  @media (hover: none) {
+    .btn-gold:hover, .btn-ghost:hover { transform: none; }
+  }
+}
+
+/* ── Very small screens ────────────────────────────────────────────────────── */
+@media (max-width: 390px) {
+  .text-clamp-hero   { font-size: 54px; line-height: 0.9; }
+  .text-clamp-reveal { font-size: 64px; }
+}
